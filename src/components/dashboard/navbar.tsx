@@ -61,7 +61,7 @@ export default function Navbar() {
           text-zinc-500
         "
         >
-          Workspace
+          Help Desk
         </p>
 
         <h1

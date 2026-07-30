@@ -140,7 +140,7 @@ export default function LoginPage() {
                     tracking-tight
                   "
                 >
-                  SLA Desk
+                  Help Desk
                 </h1>
 
                 <p
@@ -149,7 +149,7 @@ export default function LoginPage() {
                     dark:text-zinc-400
                   "
                 >
-                  Modern Helpdesk Platform
+                  Kabupaten Konawe Selatan
                 </p>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function LoginPage() {
                   text-violet-500
                 "
               >
-                HELPDESK MANAGEMENT
+                MANAJEMEN TIKET DUKUNGAN
               </p>
 
               <h2
@@ -181,7 +181,7 @@ export default function LoginPage() {
                   tracking-tight
                 "
               >
-                Manage support tickets smarter.
+                Platform Help Desk Layanan Digital
               </h2>
 
               <p
@@ -194,10 +194,7 @@ export default function LoginPage() {
                   dark:text-zinc-400
                 "
               >
-                Track SLA performance,
-                collaborate with agents,
-                manage incidents,
-                and resolve tickets faster.
+                Kelola laporan gangguan, permintaan layanan, dan insiden digital secara cepat melalui sistem Help Desk yang terintegrasi dengan SLA dan pemantauan progres secara real-time.
               </p>
             </div>
           </div>
@@ -229,7 +226,7 @@ export default function LoginPage() {
                   text-zinc-500
                 "
               >
-                Average SLA Met
+                Kepatuhan SLA
               </p>
 
               <h3
@@ -262,7 +259,7 @@ export default function LoginPage() {
                   text-zinc-500
                 "
               >
-                Resolution Time
+                Waktu Respon
               </p>
 
               <h3
@@ -320,7 +317,7 @@ export default function LoginPage() {
                     text-zinc-500
                   "
                 >
-                  Welcome Back
+                  Selamat Datang
                 </p>
 
                 <h1
@@ -342,7 +339,7 @@ export default function LoginPage() {
                     dark:text-zinc-400
                   "
                 >
-                  Access your support dashboard
+                  Akses Dashboard Tiket Anda
                 </p>
               </div>
 
@@ -370,7 +367,7 @@ export default function LoginPage() {
                         e.target.value,
                       )
                     }
-                    placeholder="you@example.com"
+                    placeholder="nama@email.com"
                     className="
                       h-14
                       rounded-2xl
@@ -412,7 +409,7 @@ export default function LoginPage() {
                         e.target.value,
                       )
                     }
-                    placeholder="Enter password"
+                    placeholder="Password"
                     className="
                       h-14
                       rounded-2xl
@@ -468,8 +465,7 @@ export default function LoginPage() {
                       dark:text-zinc-400
                     "
                   >
-                    Don&apos;t have an account?
-                    {' '}
+                    Belum punya akun?{' '}
 
                     <button
                       onClick={() =>

@@ -50,6 +50,8 @@ export async function createTicket(
 
     orgId: string;
 
+    slaPolicyId: string;
+
     attachmentUrl?: string;
   },
 ) {
@@ -85,3 +87,31 @@ export async function deleteTicket(
 
   return response.data;
 }
+
+export type Ticket = {
+  id: string;
+  title: string;
+  description?: string;
+
+  status: string;
+  priority: "LOW" | "MEDIUM" | "HIGH";
+
+  createdAt: string;
+
+  isBreached: boolean;
+  slaDueAt?: string;
+
+  attachmentUrl?: string;
+
+  requester?: {
+    id: string;
+    name: string;
+    email: string;
+  };
+
+  assignedTo?: {
+    id: string;
+    name: string;
+    email: string;
+  };
+};

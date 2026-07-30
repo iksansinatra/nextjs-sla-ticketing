@@ -8,7 +8,7 @@ import {
 } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'SLA Desk',
+  title: 'Help Desk Kabupaten Konawe Selatan',
   description:
     'Helpdesk platform',
 };

@@ -173,7 +173,7 @@ export default function SignupPage() {
                     tracking-tight
                   "
                 >
-                  SLA Desk
+                  Help Desk
                 </h1>
 
                 <p
@@ -182,7 +182,7 @@ export default function SignupPage() {
                     dark:text-zinc-400
                   "
                 >
-                  Modern Helpdesk Platform
+                  Kabupaten Konawe Selatan
                 </p>
               </div>
             </div>
@@ -202,7 +202,7 @@ export default function SignupPage() {
                   text-violet-500
                 "
               >
-                TEAM COLLABORATION
+                MANAJEMEN TIKET DUKUNGAN
               </p>
 
               <h2
@@ -214,7 +214,7 @@ export default function SignupPage() {
                   tracking-tight
                 "
               >
-                Build your support workspace.
+                Platform Help Desk Layanan Digital
               </h2>
 
               <p
@@ -227,11 +227,7 @@ export default function SignupPage() {
                   dark:text-zinc-400
                 "
               >
-                Create your workspace,
-                onboard agents,
-                define SLA policies,
-                and streamline support
-                operations.
+                Kelola laporan gangguan, permintaan layanan, dan insiden digital secara cepat melalui sistem Help Desk yang terintegrasi dengan SLA dan pemantauan progres secara real-time.
               </p>
             </div>
           </div>
@@ -263,7 +259,7 @@ export default function SignupPage() {
                   text-zinc-500
                 "
               >
-                Active Teams
+                Tiket Aktif
               </p>
 
               <h3
@@ -296,7 +292,7 @@ export default function SignupPage() {
                   text-zinc-500
                 "
               >
-                Tickets Resolved
+                Tiket Selesai
               </p>
 
               <h3
@@ -354,7 +350,7 @@ export default function SignupPage() {
                     text-zinc-500
                   "
                 >
-                  Create Account
+                  Buat Akun
                 </p>
 
                 <h1
@@ -376,8 +372,7 @@ export default function SignupPage() {
                     dark:text-zinc-400
                   "
                 >
-                  Start managing support
-                  tickets smarter
+                  Mulai Gunakan Help Desk
                 </p>
               </div>
 
@@ -394,7 +389,7 @@ export default function SignupPage() {
                       dark:text-zinc-300
                     "
                   >
-                    Full Name
+                    Nama Lengkap
                   </label>
 
                   <Input
@@ -405,7 +400,7 @@ export default function SignupPage() {
                         e.target.value,
                       )
                     }
-                    placeholder="John Doe"
+                    placeholder="Nama Lengkap"
                     className="
                       h-14
                       rounded-2xl
@@ -447,7 +442,7 @@ export default function SignupPage() {
                         e.target.value,
                       )
                     }
-                    placeholder="you@example.com"
+                    placeholder="nama@email.com"
                     className="
                       h-14
                       rounded-2xl
@@ -489,7 +484,7 @@ export default function SignupPage() {
                         e.target.value,
                       )
                     }
-                    placeholder="Enter password"
+                    placeholder="Password"
                     className="
                       h-14
                       rounded-2xl
@@ -520,7 +515,7 @@ export default function SignupPage() {
                       dark:text-zinc-300
                     "
                   >
-                    Confirm Password
+                    Konfirmasi Password
                   </label>
 
                   <Input
@@ -533,7 +528,7 @@ export default function SignupPage() {
                         e.target.value,
                       )
                     }
-                    placeholder="Confirm password"
+                    placeholder="Konfirmasi password"
                     className="
                       h-14
                       rounded-2xl
@@ -577,8 +572,8 @@ export default function SignupPage() {
                   "
                 >
                   {loading
-                    ? 'Creating account...'
-                    : 'Create Account'}
+                    ? 'Membuat akun...'
+                    : 'Buat Akun'}
                 </Button>
 
                 {/* Login Link */}
@@ -590,7 +585,7 @@ export default function SignupPage() {
                     text-zinc-500
                   "
                 >
-                  Already have an account?
+                  Sudah memiliki akun?
                   {' '}
 
                   <button

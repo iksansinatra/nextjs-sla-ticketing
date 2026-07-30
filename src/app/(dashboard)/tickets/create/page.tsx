@@ -1,36 +1,22 @@
-'use client';
+"use client";
 
-import {
-  useEffect,
-  useState,
-} from 'react';
+import { useEffect, useState } from "react";
 
-import { useRouter }
-  from 'next/navigation';
+import { useRouter } from "next/navigation";
 
-import {
-  createTicket,
-} from '@/services/tickets';
+import { createTicket } from "@/services/tickets";
 
-import {
-  getMe,
-} from '@/services/auth';
+import { getMe } from "@/services/auth";
 
-import {
-  getOrgId,
-} from '@/services/organizations';
+import { getOrgId } from "@/services/organizations";
 
-import { Input }
-  from '@/components/ui/input';
+import { Input } from "@/components/ui/input";
 
-import { Button }
-  from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 
-import { Textarea }
-  from '@/components/ui/textarea';
+import { Textarea } from "@/components/ui/textarea";
 
-import FileUpload
-  from '@/components/tickets/file-upload';
+import FileUpload from "@/components/tickets/file-upload";
 
 import {
   Select,
@@ -38,7 +24,11 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
+
+import {
+  getPolicies, SlaPolicy
+} from "@/services/sla";
 
 // type Policy = {
 //   id: string;
@@ -47,84 +37,89 @@ import {
 // };
 
 export default function CreateTicketPage() {
-  const router =
-    useRouter();
+  const router = useRouter();
 
-  const [title, setTitle] =
-    useState('');
+  const [title, setTitle] = useState("");
 
-  const [
-    description,
-    setDescription,
-  ] = useState('');
+  const [description, setDescription] = useState("");
 
-  const [priority, setPriority] =
-    useState('LOW');
+  const [policies, setPolicies] = useState<SlaPolicy[]>([]);
 
-  const [loading, setLoading] =
-    useState(false);
+  const [selectedPolicyId, setSelectedPolicyId] = useState("");
 
-  const [attachmentUrl, setAttachmentUrl] =
-    useState('');
+  const [loading, setLoading] = useState(false);
 
-  const [orgId, setOrgId] =
-    useState('');
+  const [attachmentUrl, setAttachmentUrl] = useState("");
 
+  const [orgId, setOrgId] = useState("");
 
   useEffect(() => {
-    const init =
-      async () => {
-        try {
-          const user =
-            await getMe();
+    const init = async () => {
+      try {
+        const user = await getMe();
 
-          const fetchedOrgId =
-            getOrgId(user);
+        const fetchedOrgId = getOrgId(user);
 
-          if (!fetchedOrgId) {
-            console.error(
-              'No organization found',
-            );
-
-            return;
-          }
-
-          setOrgId(
-            fetchedOrgId,
-          );
-        } catch (error) {
-          console.error(error);
+        if (!fetchedOrgId) {
+          console.error("No organization found");
+          return;
         }
-      };
+
+        setOrgId(fetchedOrgId);
+
+        const policies =
+  await getPolicies(
+    fetchedOrgId,
+  );
+
+  console.log(policies);
+
+        setPolicies(policies);
+
+        if (policies.length > 0) {
+          setSelectedPolicyId(policies[0].id);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
     init();
   }, []);
 
-  const handleCreate =
-    async () => {
-      try {
-        setLoading(true);
+  const handleCreate = async () => {
+    try {
+      setLoading(true);
 
-        console.log('Payload:', { title, description, priority, attachmentUrl, orgId }); // 👈 add this
+      // console.log('Payload:', { title, description, priority, attachmentUrl, orgId }); // 👈 add this
+      const selectedPolicy = policies.find((p) => p.id === selectedPolicyId);
 
-
-        await createTicket({
-          title,
-          description,
-          priority,
-          attachmentUrl,
-          orgId
-        });
-
-        router.push(
-          '/dashboard',
-        );
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
+      if (!selectedPolicy) {
+        alert("Please select an SLA Policy");
+        return;
       }
-    };
+
+      await createTicket({
+        title,
+        description,
+        priority: selectedPolicy.priority,
+        slaPolicyId: selectedPolicy.id,
+        attachmentUrl,
+        orgId,
+      });
+
+      router.push("/dashboard");
+    } catch (error: any) {
+      console.error(error);
+
+      console.log("STATUS:", error.response?.status);
+      console.log("DATA:", error.response?.data);
+
+      alert(JSON.stringify(error.response?.data));
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div
@@ -155,7 +150,6 @@ export default function CreateTicketPage() {
             lg:grid-cols-[1fr_320px]
           "
         >
-
           {/* LEFT */}
           <div
             className="
@@ -177,7 +171,6 @@ export default function CreateTicketPage() {
               dark:to-zinc-950
             "
           >
-
             {/* glow */}
             <div
               className="
@@ -195,7 +188,6 @@ export default function CreateTicketPage() {
                 flex h-full flex-col
               "
             >
-
               {/* heading */}
               <div className="mb-6 shrink-0">
                 <p
@@ -229,9 +221,7 @@ export default function CreateTicketPage() {
                     dark:text-zinc-400
                   "
                 >
-                  Submit technical issues,
-                  outages, bugs, or
-                  support requests.
+                  Submit technical issues, outages, bugs, or support requests.
                 </p>
               </div>
 
@@ -244,7 +234,6 @@ export default function CreateTicketPage() {
                   pr-2
                 "
               >
-
                 {/* upload */}
                 <div
                   className="
@@ -259,9 +248,7 @@ export default function CreateTicketPage() {
                   "
                 >
                   <div className="mb-4">
-                    <h2 className="font-semibold">
-                      Attachments
-                    </h2>
+                    <h2 className="font-semibold">Attachments</h2>
 
                     <p
                       className="
@@ -270,8 +257,7 @@ export default function CreateTicketPage() {
                         text-zinc-500
                       "
                     >
-                      Upload screenshots,
-                      logs, or PDFs
+                      Upload screenshots, logs, or PDFs
                     </p>
                   </div>
 
@@ -290,11 +276,7 @@ export default function CreateTicketPage() {
                       dark:bg-black/20
                     "
                   >
-                    <FileUpload
-                      onUploadComplete={
-                        setAttachmentUrl
-                      }
-                    />
+                    <FileUpload onUploadComplete={setAttachmentUrl} />
                   </div>
 
                   {attachmentUrl && (
@@ -332,11 +314,7 @@ export default function CreateTicketPage() {
 
                   <Input
                     value={title}
-                    onChange={(e) =>
-                      setTitle(
-                        e.target.value,
-                      )
-                    }
+                    onChange={(e) => setTitle(e.target.value)}
                     placeholder="Production outage..."
                     className="
                       h-12
@@ -367,11 +345,7 @@ export default function CreateTicketPage() {
 
                   <Textarea
                     value={description}
-                    onChange={(e) =>
-                      setDescription(
-                        e.target.value,
-                      )
-                    }
+                    onChange={(e) => setDescription(e.target.value)}
                     placeholder="Describe the issue..."
                     className="
                       min-h-[120px]
@@ -401,10 +375,8 @@ export default function CreateTicketPage() {
                   </label>
 
                   <Select
-                    value={priority}
-                    onValueChange={
-                      setPriority
-                    }
+                    value={selectedPolicyId}
+                    onValueChange={setSelectedPolicyId}
                   >
                     <SelectTrigger
                       className="
@@ -418,7 +390,7 @@ export default function CreateTicketPage() {
                         dark:bg-black/40
                       "
                     >
-                      <SelectValue />
+                      <SelectValue placeholder="Select SLA Policy" />
                     </SelectTrigger>
 
                     <SelectContent
@@ -432,21 +404,14 @@ export default function CreateTicketPage() {
                         dark:text-white
                       "
                     >
-                      <SelectItem value="LOW">
-                        LOW
-                      </SelectItem>
-
-                      <SelectItem value="MEDIUM">
-                        MEDIUM
-                      </SelectItem>
-
-                      <SelectItem value="HIGH">
-                        HIGH
-                      </SelectItem>
+                      {policies.map((policy) => (
+                        <SelectItem key={policy.id} value={policy.id}>
+                          {policy.name} ({policy.priority})
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
-
               </div>
 
               {/* sticky button */}
@@ -457,9 +422,7 @@ export default function CreateTicketPage() {
                 "
               >
                 <Button
-                  onClick={
-                    handleCreate
-                  }
+                  onClick={handleCreate}
                   disabled={loading}
                   className="
                     h-12
@@ -475,12 +438,9 @@ export default function CreateTicketPage() {
                     dark:hover:bg-zinc-200
                   "
                 >
-                  {loading
-                    ? 'Creating Ticket...'
-                    : 'Create Ticket'}
+                  {loading ? "Creating Ticket..." : "Create Ticket"}
                 </Button>
               </div>
-
             </div>
           </div>
 
@@ -543,14 +503,11 @@ export default function CreateTicketPage() {
                   dark:text-zinc-400
                 "
               >
-                Tickets are routed
-                automatically using
-                SLA priority rules.
+                Tickets are routed automatically using SLA priority rules.
               </p>
             </div>
 
             <div className="mt-8 space-y-4">
-
               <div
                 className="
                   rounded-2xl
@@ -562,9 +519,7 @@ export default function CreateTicketPage() {
                   dark:bg-white/[0.03]
                 "
               >
-                <p className="text-xs text-zinc-500">
-                  Avg. Response
-                </p>
+                <p className="text-xs text-zinc-500">Avg. Response</p>
 
                 <h3
                   className="
@@ -588,9 +543,7 @@ export default function CreateTicketPage() {
                   dark:bg-white/[0.03]
                 "
               >
-                <p className="text-xs text-zinc-500">
-                  SLA Monitoring
-                </p>
+                <p className="text-xs text-zinc-500">SLA Monitoring</p>
 
                 <h3
                   className="
@@ -611,9 +564,7 @@ export default function CreateTicketPage() {
                   p-5
                 "
               >
-                <p className="text-xs text-zinc-500">
-                  Auto Assignment
-                </p>
+                <p className="text-xs text-zinc-500">Auto Assignment</p>
 
                 <h3
                   className="
@@ -628,10 +579,8 @@ export default function CreateTicketPage() {
                   Enabled
                 </h3>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
     </div>

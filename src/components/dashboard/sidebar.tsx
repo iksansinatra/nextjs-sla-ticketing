@@ -20,6 +20,7 @@ import {
   PlusCircle,
   Users,
   ShieldCheck,
+  Monitor,
   LogOut,
   Menu,
   X,
@@ -108,13 +109,13 @@ export default function Sidebar() {
   if (role === 'CLIENT') {
     links.push(
       {
-        name: 'My Tickets',
+        name: 'Tiket',
         href: '/my-tickets',
         icon: Ticket,
       },
 
       {
-        name: 'Create Ticket',
+        name: 'Buat Tiket',
         href: '/tickets/create',
         icon: PlusCircle,
       },
@@ -131,13 +132,13 @@ export default function Sidebar() {
       },
 
       {
-        name: 'My Tickets',
+        name: 'Tiket',
         href: '/my-tickets',
         icon: Ticket,
       },
 
       {
-        name: 'Create Ticket',
+        name: 'Buat Tiket',
         href: '/tickets/create',
         icon: PlusCircle,
       },
@@ -154,27 +155,33 @@ export default function Sidebar() {
       },
 
       {
-        name: 'My Tickets',
+        name: 'Tiket',
         href: '/my-tickets',
         icon: Ticket,
       },
 
       {
-        name: 'Create Ticket',
+        name: 'Buat Tiket',
         href: '/tickets/create',
         icon: PlusCircle,
       },
 
       {
-        name: 'Members',
+        name: 'Pengguna',
         href: '/members',
         icon: Users,
       },
 
       {
-        name: 'SLA Policies',
+        name: 'Kebijakan SLA',
         href: '/sla-policies',
         icon: ShieldCheck,
+      },
+
+      {
+        name: 'Pemantauan SLA',
+        href: '/sla-monitor',
+        icon: Monitor,
       },
     );
   }
@@ -359,7 +366,7 @@ export default function Sidebar() {
                   dark:text-white
                 "
               >
-                SLA Desk
+                Help Desk
               </h1>
 
               <p
@@ -368,7 +375,7 @@ export default function Sidebar() {
                   text-zinc-500
                 "
               >
-                Helpdesk Platform
+                Kabupaten Konawe Selatan
               </p>
             </div>
           </div>

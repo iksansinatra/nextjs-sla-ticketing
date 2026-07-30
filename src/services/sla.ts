@@ -22,3 +22,12 @@ export async function createPolicy(
 
   return response.data;
 }
+
+export type SlaPolicy = {
+  id: string;
+  name: string;
+  priority: 'LOW' | 'MEDIUM' | 'HIGH';
+  responseTimeHours: number;
+  resolutionTimeHours: number;
+  organizationId: string;
+};

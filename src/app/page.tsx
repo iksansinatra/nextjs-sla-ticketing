@@ -77,7 +77,7 @@ export default function HomePage() {
 
             <div>
               <h1 className="text-2xl font-bold">
-                SLA Desk
+                Help Desk
               </h1>
 
               <p
@@ -86,7 +86,7 @@ export default function HomePage() {
                   text-zinc-500
                 "
               >
-                Enterprise Helpdesk
+                Kabupaten Konawe Selatan
               </p>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function HomePage() {
 
             <Link href="/signup">
               <Button>
-                Get Started
+                Buat Akun
               </Button>
             </Link>
           </div>
@@ -116,13 +116,13 @@ export default function HomePage() {
         >
           <p
             className="
-              text-xs
+              text-md
               uppercase
               tracking-[0.3em]
               text-violet-500
             "
           >
-            SLA MANAGEMENT PLATFORM
+            HELP DESK KABUPATEN KONAWE SELATAN
           </p>
 
           <h2
@@ -134,13 +134,10 @@ export default function HomePage() {
               font-bold
               leading-tight
 
-              lg:text-7xl
+              lg:text-6xl
             "
           >
-            Manage support
-            tickets faster
-            with smart SLA
-            tracking.
+            Platform Dukungan Layanan Digital Kabupaten Konawe Selatan.
           </h2>
 
           <p
@@ -155,13 +152,7 @@ export default function HomePage() {
               dark:text-zinc-400
             "
           >
-            Enterprise-grade helpdesk
-            system with ticket
-            assignment, role-based
-            access, SLA monitoring,
-            file attachments,
-            notifications, and
-            real-time workflows.
+            Kelola laporan gangguan dan permintaan layanan digital secara cepat melalui sistem Help Desk terintegrasi dengan SLA, notifikasi, dan pemantauan real-time.
           </p>
 
           <div
@@ -177,7 +168,7 @@ export default function HomePage() {
                 size="lg"
                 className="h-14 px-8"
               >
-                Create Account
+                Buat Akun
               </Button>
             </Link>
 
@@ -206,20 +197,20 @@ export default function HomePage() {
         >
           {[
             {
-              title: 'Role Based',
+              title: 'Manajemen Pengguna',
               value: '3',
             },
             {
-              title: 'SLA Tracking',
+              title: 'Monitoring SLA',
               value: '24/7',
             },
             {
-              title: 'Email Alerts',
-              value: 'Live',
+              title: 'Status Tiket',
+              value: 'Real-Time',
             },
             {
-              title: 'Attachments',
-              value: 'Secure',
+              title: 'Keamanan Data',
+              value: 'Terproteksi',
             },
           ].map((item) => (
             <div
@@ -273,21 +264,21 @@ export default function HomePage() {
           {[
             {
               title:
-                'Smart Ticketing',
+                'Manajemen Tiket',
               desc:
-                'Create, assign and manage support tickets efficiently.',
+                'Buat, kelola, dan tindak lanjuti tiket helpdesks layanan digital.',
             },
             {
               title:
-                'SLA Monitoring',
+                'Monitoring SLA',
               desc:
-                'Track deadlines and identify breaches automatically.',
+                'Pantau target waktu penyelesaian serta deteksi pelanggaran secara otomatis.',
             },
             {
               title:
-                'Team Collaboration',
+                'Kolaborasi Tim',
               desc:
-                'Admins, agents and clients working together.',
+                'Admin, Operator, dan Pengguna dapat bekerja sama secara efektif.',
             },
           ].map((feature) => (
             <div
